@@ -195,7 +195,7 @@ document.querySelectorAll('.copy').forEach(function(b){
 });
 
 (function(){
-  if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){})});}
+  if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).catch(function(){})});}
   var bar=document.getElementById('install'),btn=document.getElementById('installBtn'),txt=document.getElementById('installText'),deferred=null;
   var standalone=window.matchMedia('(display-mode: standalone)').matches||window.navigator.standalone;
   var closed=false;try{closed=localStorage.getItem('installClosed')==='1'}catch(e){}
