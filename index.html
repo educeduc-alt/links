@@ -52,6 +52,9 @@ h2{font-size:.82rem;letter-spacing:.12em;color:var(--muted);font-weight:700;marg
 .badge{position:absolute;top:10px;right:10px;font-size:.66rem;font-weight:700;padding:1px 7px;border-radius:999px;background:var(--sunk);color:var(--muted)}
 .badge.live{background:#e3f3e8;color:#1f6b3d}
 @media (prefers-color-scheme:dark){.badge.live{background:#1d3426;color:#8fd6a9}}
+.badge.after{background:#e3eefb;color:#1d5fa8}
+.badge.term{background:#fbeedb;color:#9a5a10}
+@media (prefers-color-scheme:dark){.badge.after{background:#1b2c40;color:#8fbcef}.badge.term{background:#3a2a15;color:#f0b96a}}
 .list{display:flex;flex-direction:column;background:var(--surface);border:1px solid var(--line);border-radius:16px;overflow:hidden}
 .row{display:flex;align-items:center;gap:12px;padding:10px 12px;border-top:1px solid var(--line)}
 .row:first-child{border-top:0}
@@ -110,6 +113,18 @@ footer{margin-top:34px;color:var(--muted);font-size:.78rem;text-align:center}
 </section>
 
 <section data-sec>
+<h2>活動填報與資料<span class="h2sub">老師點選填寫或查看</span></h2>
+<div class="grid">
+  <a class="app" style="--c:#1a73e8" href="https://drive.google.com/drive/folders/1G78mF-zfPjUDFYD2VwAL4fnEdKTIGleg" target="_blank" rel="noopener" data-k="會議記錄 會議紀錄 上傳 雲端 Drive 資料夾 活動辦理完 填報">
+    <span class="badge after">活動後</span><span class="icon">📤</span><b>會議記錄上傳</b><small>Drive 資料夾・上傳紀錄</small></a>
+  <a class="app" style="--c:#4f8a3c" href="https://docs.google.com/document/d/1GFpdkeyYqDqj8LWVsg9WehKcA1oe542TqNhXit7QyNk/edit" target="_blank" rel="noopener" data-k="生命教育 114學年度 學生輔導 附件 填列 活動辦理完 填報">
+    <span class="badge after">活動後</span><span class="icon">🌱</span><b>生命教育填列</b><small>114 學年度附件</small></a>
+  <a class="app" style="--c:#188038" href="https://docs.google.com/spreadsheets/d/1Z84dEGroNAFe2wXshSjhUbi4Wm0hTSIPp/edit?gid=213412467#gid=213412467" target="_blank" rel="noopener" data-k="活動總表 109.2 114.2 暑假 寒假 寒暑假 總表 歷年 試算表">
+    <span class="badge term">寒暑假</span><span class="icon">📊</span><b>活動總表</b><small>109.2～114.2・寒暑假才填</small></a>
+</div>
+</section>
+
+<section data-sec>
 <h2>學生學習支持<span class="h2sub">聽打字幕與易讀工具</span></h2>
 <div class="grid">
   <a class="app" style="--c:#2a7a6f" href="https://educeduc-alt.github.io/ming-captions/" target="_blank" rel="noopener" data-k="即時 聽打 字幕 簡報 語音">
@@ -121,56 +136,8 @@ footer{margin-top:34px;color:var(--muted);font-size:.78rem;text-align:center}
 </div>
 </section>
 
-<section data-sec>
-<h2>自己使用<span class="h2sub">行政與個人工具</span></h2>
-<div class="grid">
-  <a class="app" style="--c:#a8414a" href="https://claude.ai/artifact/EKJr5zgXUp4emfTZj2Skv7" target="_blank" rel="noopener" data-k="預支 核銷 追蹤 經費 發票">
-    <span class="icon">💰</span><b>預支核銷</b><small>到期提醒・發票登記</small></a>
-  <a class="app" style="--c:#d0662a" href="https://claude.ai/artifact/JemrszcvHycjaU6X2mHg8G" target="_blank" rel="noopener" data-k="經費 核銷 keyin 輸入 Excel 複製 補助 配合">
-    <span class="icon">🧾</span><b>經費核銷 Keyin</b><small>選經費・一鍵貼回 Excel</small></a>
-  <a class="app" style="--c:#1f6fb8" href="https://claude.ai/artifact/8LzFCqXxCwzn7LgrDwpzap" target="_blank" rel="noopener" data-k="AI 監督 中心 ChatGPT Gemini Canva 審查">
-    <span class="icon">🛡️</span><b>AI 監督中心</b><small>AI 產出審查</small></a>
-  <a class="app" style="--c:#3d5a80" href="https://educeduc-alt.github.io/chsf-signup/" target="_blank" rel="noopener" data-k="研習 報名 公文 回文">
-    <span class="icon">📝</span><b>研習報名</b><small>報名・回文產生</small></a>
-  <a class="app" style="--c:#0b8043" href="https://claude.ai/artifact/DiDzok31jBFXwfFifywch9" target="_blank" rel="noopener" data-k="行事曆 日曆 Google 行程 休假 校對 撞期 月曆 一覽">
-    <span class="badge">NEW</span><span class="icon">📅</span><b>行事曆一覽</b><small>連 Google 日曆・校對撞期</small></a>
-</div>
-</section>
-
-<section data-sec>
-<h2>管理與備用入口</h2>
-<div class="list">
-  <div class="row" data-k="便利貼 看板 老師 登入"><a href="https://resource-classroom-msn.eded7755.workers.dev/teacher-login" target="_blank" rel="noopener" style="--c:#8a5a3b"><span class="mini">👩‍🏫</span><span class="t"><b>便利貼看板｜老師登入</b><small>resource-classroom-msn.eded7755.workers.dev/teacher-login</small></span></a><button class="copy" data-url="https://resource-classroom-msn.eded7755.workers.dev/teacher-login">複製</button></div>
-  <div class="row" data-k="借用 系統 Claude 版"><a href="https://claude.ai/artifact/5iq6ocxEfWZbztsHJxFKnU" target="_blank" rel="noopener" style="--c:#2f7d4f"><span class="mini">🔑</span><span class="t"><b>借用系統｜Claude 版</b><small>claude.ai</small></span></a><button class="copy" data-url="https://claude.ai/artifact/5iq6ocxEfWZbztsHJxFKnU">複製</button></div>
-  <div class="row" data-k="借用 系統 試算表 Google"><a href="https://docs.google.com/spreadsheets/d/1a4Tf872maW7VPonwbXmVlWcN-N4ERCUU5vT3wc3Q8u8/edit" target="_blank" rel="noopener" style="--c:#2f7d4f"><span class="mini">📊</span><span class="t"><b>借用系統｜Google 試算表</b><small>docs.google.com/spreadsheets</small></span></a><button class="copy" data-url="https://docs.google.com/spreadsheets/d/1a4Tf872maW7VPonwbXmVlWcN-N4ERCUU5vT3wc3Q8u8/edit">複製</button></div>
-  <div class="row" data-k="即時 聽打 備用 字幕"><a href="https://ming-captions.educeduc.chatgpt.site/" target="_blank" rel="noopener" style="--c:#2a7a6f"><span class="mini">🎤</span><span class="t"><b>即時聽打｜備用網址</b><small>ming-captions.educeduc.chatgpt.site</small></span></a><button class="copy" data-url="https://ming-captions.educeduc.chatgpt.site/">複製</button></div>
-  <div class="row" data-k="即時 聽打 Azure 金鑰 語音"><a href="https://portal.azure.com/#home" target="_blank" rel="noopener" style="--c:#2a7a6f"><span class="mini">☁️</span><span class="t"><b>Azure Portal｜管理聽打語音金鑰</b><small>portal.azure.com</small></span></a><button class="copy" data-url="https://portal.azure.com/#home">複製</button></div>
-  <div class="row" data-k="儀表板 舊版 MSN 看板"><a href="https://resource-classroom-msn.educeduc.chatgpt.site/" target="_blank" rel="noopener" style="--c:#8a5a3b"><span class="mini">🗂️</span><span class="t"><b>舊版資源教室儀表板</b><small>resource-classroom-msn.educeduc.chatgpt.site</small></span></a><button class="copy" data-url="https://resource-classroom-msn.educeduc.chatgpt.site/">複製</button></div>
-</div>
-</section>
-
-<section data-sec>
-<h2>製作歷程與文件</h2>
-<div class="list">
-  <div class="row" data-k="製作歷程 歷程 時間軸 作品集"><a href="https://claude.ai/artifact/GdQj67At2MMW1WMDCEA6Go" target="_blank" rel="noopener" style="--c:#b5562b"><span class="mini">🗓️</span><span class="t"><b>我的網頁製作歷程</b><small>每天 16:19 自動更新</small></span></a><button class="copy" data-url="https://claude.ai/artifact/GdQj67At2MMW1WMDCEA6Go">複製</button></div>
-  <div class="row" data-k="開發歷程 Google 文件"><a href="https://docs.google.com/document/d/1QFMG85RkZle45RHM-uvnCx96ESTsbf_emLrK-uC73hY/edit" target="_blank" rel="noopener" style="--c:#7b7b7b"><span class="mini">📄</span><span class="t"><b>開發歷程｜Google 文件</b><small>各專案分頁紀錄</small></span></a><button class="copy" data-url="https://docs.google.com/document/d/1QFMG85RkZle45RHM-uvnCx96ESTsbf_emLrK-uC73hY/edit">複製</button></div>
-  <div class="row" data-k="便利貼 製作歷程 文件 看板"><a href="https://claude.ai/artifact/Axwvdq5F1XZDWh5BSxyK4f" target="_blank" rel="noopener" style="--c:#8a5a3b"><span class="mini">📄</span><span class="t"><b>便利貼｜網站製作歷程</b><small>Claude 文件</small></span></a><button class="copy" data-url="https://claude.ai/artifact/Axwvdq5F1XZDWh5BSxyK4f">複製</button></div>
-  <div class="row" data-k="布告欄 版面 草案 看板"><a href="https://claude.ai/artifact/St5tXV1oXj4gKWEJgim3PE" target="_blank" rel="noopener" style="--c:#8a5a3b"><span class="mini">📐</span><span class="t"><b>布告欄版面草案</b><small>Claude 文件</small></span></a><button class="copy" data-url="https://claude.ai/artifact/St5tXV1oXj4gKWEJgim3PE">複製</button></div>
-</div>
-</section>
-
-<section data-sec>
-<h2>程式碼（GitHub）</h2>
-<div class="list">
-  <div class="row" data-k="GitHub 點餐 程式碼 lunch-order"><a href="https://github.com/educeduc-alt/lunch-order" target="_blank" rel="noopener" style="--c:#24292f"><span class="mini">🍱</span><span class="t"><b>點餐小助手 程式碼</b><small>github.com/educeduc-alt/lunch-order</small></span></a><button class="copy" data-url="https://github.com/educeduc-alt/lunch-order">複製</button></div>
-  <div class="row" data-k="GitHub 便利貼 看板 程式碼"><a href="https://github.com/educeduc-alt/resource-classroom-msn" target="_blank" rel="noopener" style="--c:#24292f"><span class="mini">🗒️</span><span class="t"><b>便利貼看板 程式碼（私人）</b><small>github.com/educeduc-alt/resource-classroom-msn</small></span></a><button class="copy" data-url="https://github.com/educeduc-alt/resource-classroom-msn">複製</button></div>
-  <div class="row" data-k="GitHub 宣導品 倉庫 借用 資料台 resource-room 程式碼"><a href="https://github.com/educeduc-alt/resource-room" target="_blank" rel="noopener" style="--c:#24292f"><span class="mini">📦</span><span class="t"><b>宣導品倉庫／借用表／資料台 程式碼</b><small>github.com/educeduc-alt/resource-room</small></span></a><button class="copy" data-url="https://github.com/educeduc-alt/resource-room">複製</button></div>
-  <div class="row" data-k="GitHub 即時 聽打 程式碼"><a href="https://github.com/educeduc-alt/ming-captions" target="_blank" rel="noopener" style="--c:#24292f"><span class="mini">🎤</span><span class="t"><b>即時聽打 程式碼</b><small>github.com/educeduc-alt/ming-captions</small></span></a><button class="copy" data-url="https://github.com/educeduc-alt/ming-captions">複製</button></div>
-</div>
-</section>
-
 <p class="empty" id="empty">找不到符合的網站</p>
-<footer>弘光科大資源教室｜更新於 2026/12/21 ・ <a href="https://github.com/educeduc-alt/links" style="color:inherit">原始碼</a></footer>
+<footer>弘光科大資源教室｜更新於 2026/12/31 ・ <a href="https://github.com/educeduc-alt/links" style="color:inherit">原始碼</a></footer>
 </div>
 
 <script>
