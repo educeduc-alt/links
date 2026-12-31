@@ -67,6 +67,15 @@ h2{font-size:.82rem;letter-spacing:.12em;color:var(--muted);font-weight:700;marg
 .copy{flex:none;font:inherit;font-size:.78rem;color:var(--muted);background:var(--sunk);border:0;border-radius:8px;padding:8px 10px;cursor:pointer;min-height:36px}
 .copy:hover{color:var(--accent)}
 .copy.ok{color:#1f7a4d}
+.vault{display:grid;gap:10px;padding:16px 18px;background:var(--surface);border:1px dashed var(--line);border-radius:16px}
+.vault label{display:grid;gap:4px;font-size:.86rem;font-weight:500}
+.vault input{font:inherit;font-size:16px;color:var(--fg);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px 12px;min-height:44px;width:100%;max-width:320px}
+.vault input:focus-visible,.vault button:focus-visible,.relock:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+.vault button{justify-self:start;font:inherit;font-weight:700;color:#fff;background:var(--accent);border:0;border-radius:10px;padding:10px 18px;min-height:44px;cursor:pointer}
+.vault button:disabled{opacity:.6;cursor:wait}
+.vault small{color:var(--muted);font-size:.82rem}
+.vault small.err{color:#b3261e}
+.relock{font:inherit;font-size:.82rem;color:var(--muted);background:var(--sunk);border:0;border-radius:10px;padding:8px 14px;min-height:40px;cursor:pointer;margin-top:14px}
 .empty{display:none;text-align:center;color:var(--muted);padding:30px 0}
 .hide{display:none!important}
 .install{display:none;align-items:center;gap:12px;flex-wrap:wrap;background:var(--surface);border:1px dashed var(--accent);border-radius:16px;padding:12px 14px;margin:0 0 6px;font-size:.9rem}
@@ -136,6 +145,17 @@ footer{margin-top:34px;color:var(--muted);font-size:.78rem;text-align:center}
 </div>
 </section>
 
+<section id="adminSec">
+<h2>管理者專區<span class="h2sub">輸入密碼後顯示</span></h2>
+<form class="vault" id="adminForm">
+  <label for="adminPw">密碼<input id="adminPw" type="password" autocomplete="current-password" required></label>
+  <button type="submit" id="adminBtn">解鎖</button>
+  <small id="adminMsg" aria-live="polite"></small>
+</form>
+</section>
+<div id="priv"></div>
+<p id="relockWrap" hidden><button type="button" class="relock" id="relockBtn">🔒 鎖上管理者專區</button></p>
+
 <p class="empty" id="empty">找不到符合的網站</p>
 <footer>弘光科大資源教室｜更新於 2026/12/31 ・ <a href="https://github.com/educeduc-alt/links" style="color:inherit">原始碼</a></footer>
 </div>
@@ -160,6 +180,74 @@ document.querySelectorAll('.copy').forEach(function(b){
     try{navigator.clipboard.writeText(b.dataset.url).then(function(){done(true)},function(){done(false)})}catch(e){done(false)}
   });
 });
+
+// 管理者專區：輸入密碼後在瀏覽器裡解開 vault.json（加密資料），密碼不會送出或儲存
+(function(){
+  var form=document.getElementById('adminForm'),pw=document.getElementById('adminPw'),btn=document.getElementById('adminBtn'),
+      msg=document.getElementById('adminMsg'),sec=document.getElementById('adminSec'),priv=document.getElementById('priv'),
+      relockWrap=document.getElementById('relockWrap');
+  function say(t,cls){msg.textContent=t;msg.className=cls||'';}
+  function fromB64(s){var b=atob(s),u=new Uint8Array(b.length);for(var i=0;i<b.length;i++)u[i]=b.charCodeAt(i);return u;}
+  function safeUrl(u){return typeof u==='string'&&/^https:\/\//.test(u)?u:null;}
+  function safeColor(c){return typeof c==='string'&&/^#[0-9a-fA-F]{3,8}$/.test(c)?c:'#7a6c5f';}
+  function el(tag,cls,text){var e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;return e;}
+  function link(url,color){var a=el('a');a.href=url;a.target='_blank';a.rel='noopener';a.style.setProperty('--c',safeColor(color));return a;}
+  function renderSection(s){
+    var box=el('section');box.setAttribute('data-sec','');
+    var h=el('h2',null,String(s.title||''));if(s.sub)h.append(el('span','h2sub',String(s.sub)));box.append(h);
+    var items=Array.isArray(s.items)?s.items:[];
+    if(s.kind==='grid'){
+      var g=el('div','grid');
+      items.forEach(function(it){var url=safeUrl(it.url);if(!url)return;var a=link(url,it.c);a.className='app';a.dataset.k=String(it.k||'');
+        if(it.badge)a.append(el('span','badge',String(it.badge)));
+        a.append(el('span','icon',String(it.icon||'🔗')),el('b',null,String(it.t||'')),el('small',null,String(it.d||'')));g.append(a);});
+      box.append(g);
+    }else{
+      var l=el('div','list');
+      items.forEach(function(it){var url=safeUrl(it.url);if(!url)return;var row=el('div','row');row.dataset.k=String(it.k||'');
+        var a=link(url,it.c),t=el('span','t');t.append(el('b',null,String(it.t||'')),el('small',null,String(it.d||'')));
+        a.append(el('span','mini',String(it.icon||'🔗')),t);
+        var b=el('button','copy','複製');b.type='button';b.dataset.url=url;row.append(a,b);l.append(row);});
+      box.append(l);
+    }
+    priv.append(box);
+  }
+  async function openVault(p){
+    var r=await fetch('vault.json',{cache:'no-store'});
+    if(!r.ok)throw new Error('nofile');
+    var v=await r.json();
+    var iter=Number(v.iter);if(!(iter>=100000&&iter<=5000000))throw new Error('bad');
+    var base=await crypto.subtle.importKey('raw',new TextEncoder().encode(p),'PBKDF2',false,['deriveKey']);
+    var key=await crypto.subtle.deriveKey({name:'PBKDF2',salt:fromB64(v.salt),iterations:iter,hash:'SHA-256'},base,{name:'AES-GCM',length:256},false,['decrypt']);
+    var pt;
+    try{pt=await crypto.subtle.decrypt({name:'AES-GCM',iv:fromB64(v.iv)},key,fromB64(v.ct));}catch(e){throw new Error('badpw');}
+    return JSON.parse(new TextDecoder().decode(pt));
+  }
+  form.addEventListener('submit',async function(e){
+    e.preventDefault();
+    if(!window.crypto||!crypto.subtle){say('這個瀏覽器不支援解鎖，請換 Chrome、Edge 或 Safari。','err');return;}
+    btn.disabled=true;say('解鎖中…');
+    try{
+      var data=await openVault(pw.value);
+      var secs=(Array.isArray(data.sections)?data.sections:[]).slice().sort(function(a,b){return(a.order||0)-(b.order||0);});
+      priv.textContent='';secs.forEach(renderSection);
+      pw.value='';say('');sec.hidden=true;relockWrap.hidden=false;
+      q.dispatchEvent(new Event('input'));
+    }catch(err){
+      var m=err&&err.message;
+      say(m==='badpw'?'密碼不正確。':m==='nofile'?'密碼鎖還沒設定好。':'無法解鎖，請稍後再試。','err');
+    }
+    btn.disabled=false;
+  });
+  document.getElementById('relockBtn').addEventListener('click',function(){
+    priv.textContent='';relockWrap.hidden=true;sec.hidden=false;q.dispatchEvent(new Event('input'));pw.focus();
+  });
+  priv.addEventListener('click',function(e){
+    var b=e.target.closest('.copy');if(!b)return;
+    function done(ok){b.textContent=ok?'已複製':'失敗';b.classList.toggle('ok',ok);setTimeout(function(){b.textContent='複製';b.classList.remove('ok')},1500)}
+    try{navigator.clipboard.writeText(b.dataset.url).then(function(){done(true)},function(){done(false)})}catch(err){done(false)}
+  });
+})();
 
 (function(){
   if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).catch(function(){})});}
